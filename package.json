@@ -1,0 +1,24 @@
+{
+  "name": "roll-call",
+  "version": "1.0.0",
+  "description": "Who goes missing when pyethnicity estimates race for a fair lending audit, and a tested fix.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "uat": "node tests/uat.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/libre-franklin": "^5.3.1"
+  }
+}

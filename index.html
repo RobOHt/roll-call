@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roll Call</title>
+    <meta name="description" content="pyethnicity estimates race so that lenders can be checked for bias. On 39,645 public PPP loans it returned nothing for one borrower in eleven. Here is why, and a tested fix." />
+    <meta property="og:title" content="One borrower in eleven got no answer" />
+    <meta property="og:description" content="What a race estimate for fair lending audits leaves out, measured on 39,645 public loans, with a tested fix." />
+    <meta property="og:image" content="https://roboht.github.io/roll-call/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header class="band top">
+      <a class="mark" href="#top"><svg viewBox="0 0 24 28" aria-hidden="true"><use href="#borrower" /></svg>Roll Call</a>
+      <nav>
+        <a href="https://github.com/armilla-assurance/pyethnicity/compare/master...RobOHt:pyethnicity:answer-every-row">The fix</a>
+        <a href="https://github.com/RobOHt/roll-call">The code</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="band hero">
+        <div class="words">
+          <h1>One borrower in eleven got no answer</h1>
+          <p class="lead">
+            Most American lenders may not ask for an applicant's race, so an audit for bias estimates it from
+            the name and address. I gave pyethnicity, an open source package for this, 39,645 people with
+            public PPP loans. When the Census Bureau's geocoder could not place an address, the
+            copy on <a href="https://github.com/armilla-assurance/pyethnicity">Armilla's GitHub</a> returned
+            nothing, although it had the ZIP code.
+          </p>
+          <div class="switch" role="group" aria-label="Which copy to show">
+            <button type="button" data-copy="original" aria-pressed="true">Armilla's copy</button>
+            <button type="button" data-copy="fixed" aria-pressed="false">With the fix</button>
+          </div>
+          <p id="tally" aria-live="polite"><b>3,619</b> of 39,645 people have no answer from <code>predict_race()</code></p>
+        </div>
+        <figure>
+          <svg id="crowd" role="img" aria-label="200 figures, 18 of them empty"></svg>
+          <figcaption>Each figure stands for about 200 borrowers. The empty ones got no answer.</figcaption>
+        </figure>
+      </section>
+
+      <section class="band facts">
+        <dl>
+          <div>
+            <dt>44</dt>
+            <dd>people are still without an answer after the fix. Before it, there were 3,619.</dd>
+          </div>
+          <div>
+            <dt>87.7%</dt>
+            <dd>of the answers that came back are right. For everyone else it is 86.8%.</dd>
+          </div>
+          <div>
+            <dt>0</dt>
+            <dd>answers changed for the 36,026 people who already had one.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="band try" id="try">
+        <div class="words">
+          <h2>Try it on one person</h2>
+          <p>Take away the block group, or write a name the way its owner does. Both copies are the real package.</p>
+        </div>
+        <form id="person" autocomplete="off">
+          <fieldset class="people">
+            <legend>Six made up people</legend>
+            <div id="chips"></div>
+          </fieldset>
+          <div class="fields">
+            <label>First name<input id="first" name="first" maxlength="40" spellcheck="false" /></label>
+            <label>Last name<input id="last" name="last" maxlength="40" spellcheck="false" /></label>
+            <label>ZIP code<input id="zcta" name="zcta" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" /></label>
+          </div>
+          <fieldset class="found">
+            <legend>What the geocoder found</legend>
+            <label><input type="radio" name="found" value="block group" /><span>Block group</span></label>
+            <label><input type="radio" name="found" value="tract" checked /><span>Only the tract</span></label>
+            <label><input type="radio" name="found" value="zip" /><span>Nothing, just the ZIP</span></label>
+          </fieldset>
+        </form>
+        <div class="answers">
+          <table id="answers" aria-live="polite">
+            <thead>
+              <tr><th scope="col">Function</th><th scope="col">Armilla's copy</th><th scope="col">With the fix</th></tr>
+            </thead>
+            <tbody>
+              <tr data-model="bisg"><th scope="row"><code>bisg()</code><small>last name and place</small></th><td></td><td></td></tr>
+              <tr data-model="bifsg"><th scope="row"><code>bifsg()</code><small>adds the first name</small></th><td></td><td></td></tr>
+              <tr data-model="predict_race"><th scope="row"><code>predict_race()</code><small>adds a neural name model</small></th><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <div class="run">
+            <button type="button" id="run">Run it in this browser</button>
+            <p id="status" role="status">These answers were recorded with the same code. Running it here takes a 30 MB download, and nothing that you type leaves the page.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band upgrade" id="polars-2">
+        <div class="words">
+          <h2>The next upgrade would give people each other's answers</h2>
+          <p>
+            The package does not import on Polars 2, which came out in October. The obvious repair is to fix
+            whatever raises an error. After that everything runs, and nobody is told that most estimates were
+            made with somebody else's address.
+          </p>
+          <p>
+            The package multiplies the odds for a name by the odds for a place, row by row. Since Polars 2 a
+            left join may return its rows in any order. The
+            <a href="https://docs.pola.rs/releases/upgrade/2/">upgrade guide</a> warns that this is "easy to miss
+            since nothing about the query looks order-sensitive". The fix keeps the order in every join that
+            the results depend on.
+          </p>
+          <div class="bars">
+            <h3>How often <code>bisg()</code> picks the group that the borrower reported</h3>
+            <p><span>Polars 1.31, as it is</span><b style="--w: 82.8%">82.8%</b></p>
+            <p class="bad"><span>Polars 2.2, errors fixed</span><b style="--w: 58.7%">58.7%</b></p>
+            <p><span>Polars 2.2, with the fix</span><b style="--w: 82.8%">82.8%</b></p>
+          </div>
+        </div>
+        <figure>
+          <svg id="mixup" role="img" aria-label="Six people, each joined by a line to the address that their estimate used. Nobody got their own."></svg>
+          <figcaption>
+            The first run that I recorded on Polars 2.2 with only the errors fixed. A line leads to the address
+            that <code>bisg()</code> used, and the dots lead to the right one. Every run mixes people up differently.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="band causes">
+        <h2>Three causes</h2>
+        <ol>
+          <li>
+            <h3>The fallback was worked out and then dropped</h3>
+            <p>
+              The code falls back from block group to tract to ZIP code, and then returns the block group on its
+              own. The last join lost the same people again, because a join never matches a blank.
+            </p>
+            <pre><code><del>-    probs,</del>
+<ins>+    df,</ins></code></pre>
+          </li>
+          <li>
+            <h3>The tables only know A to Z</h3>
+            <p>
+              García and Nguyễn are not in them, and neither is O’Brien with the curly apostrophe that a phone
+              types, so <code>bisg()</code> returns nothing. surgeo, another open source package for this, does the same.
+            </p>
+            <pre><code><del>-    expr.str.to_uppercase()</del>
+<ins>+    expr.map_elements(_to_plain_letters)</ins>
+<ins>+    .str.to_uppercase()</ins></code></pre>
+          </li>
+          <li>
+            <h3>Rows were trusted to stay in place</h3>
+            <p>
+              That held on Polars 1 and does not on Polars 2. Joins now go through one small function that puts
+              the rows back in order.
+            </p>
+            <pre><code><del>-    geo.join(tracts, how="left")</del>
+<ins>+    _left_join(geo, tracts)</ins></code></pre>
+          </li>
+        </ol>
+      </section>
+
+      <section class="band method" id="method">
+        <h2>How I measured this</h2>
+        <div class="columns">
+          <p>
+            <b>The people.</b> Two random samples of 20,000 from the
+            <a href="https://data.sba.gov/dataset/ppp-foia">public PPP loan file</a>, 39,645 different people
+            together. I took single owners who had reported a race or Hispanic origin, because their own answer
+            is what I compare with, and who had a name and street address that I could use. No name from the file is on this page or in the code.
+          </p>
+          <p>
+            <b>The addresses.</b> The Census Bureau's own geocoder looked up every one and could not place 3,619.
+            In Puerto Rico it failed for 60% of the people. Elsewhere it failed for 7.5%, and for between 6.6%
+            and 8.6% of every group.
+          </p>
+          <p>
+            <b>Right</b> means that the group with the highest odds is the one that the person reported. These are
+            odds for checking a whole portfolio. They do not tell you who somebody is.
+          </p>
+          <p>
+            <b>Accents.</b> I cannot say how many people they cost. My samples of the loan file have no accents
+            at all, only a few names with a question mark where one used to be. Forms that people fill in
+            themselves do have them.
+          </p>
+          <p>
+            <b>The fix</b> comes with 49 tests. The original fails 23 of them on Polars 1.31. With the fix all pass
+            from Python 3.8 to 3.14 and from Polars 1.8 to 2.2.
+          </p>
+          <p>
+            <b>Where it comes from.</b> Nobody at Armilla wrote these bugs. They are in the
+            <a href="https://github.com/CangyuanLi/pyethnicity">original package</a>, whose latest release has the
+            first two and does not import on Polars 2 either. I do not know whether Armilla uses the package in
+            its assessments.
+          </p>
+        </div>
+      </section>
+
+      <section class="band first" id="first-patch">
+        <h2>My first patch was wrong</h2>
+        <p>
+          On December 22 and 23 I sent people at Armilla a patch that repaired half of the first cause. It also
+          threw away the letter before an apostrophe, so D'Souza was looked up as Souza and the estimate moved
+          from Asian to white. Please don't use it. The old link now holds this fix. The page around it showed
+          an insurance product that I had made up, and this page replaces it.
+        </p>
+      </section>
+    </main>
+
+    <footer class="band">
+      <p>
+        By <a href="https://github.com/RobOHt">Robin Zhong</a>. This is my own project, and Armilla did not
+        commission or endorse it.
+      </p>
+    </footer>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="borrower" viewBox="0 0 24 28">
+        <circle cx="12" cy="7.5" r="5.5" />
+        <path d="M2.5 27v-2.5a9.5 9.5 0 0 1 19 0V27z" />
+      </symbol>
+    </svg>
+  </body>
+</html>

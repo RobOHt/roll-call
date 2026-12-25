@@ -1,0 +1,8 @@
+[
+  { "first": "María", "last": "García", "plain": ["Maria", "Garcia"], "where": "Miami", "zcta": "33130", "tract": "12086003606", "block_group": "120860036061" },
+  { "first": "Linh", "last": "Nguyễn", "plain": ["Linh", "Nguyen"], "where": "San Jose", "zcta": "95113", "tract": "06085500901", "block_group": "060855009011" },
+  { "first": "Kevin", "last": "O’Brien", "plain": ["Kevin", "O'Brien"], "where": "Boston", "zcta": "02127", "tract": "25025060501", "block_group": "250250605012" },
+  { "first": "Anita", "last": "D’Souza", "plain": ["Anita", "D'Souza"], "where": "Edison, New Jersey", "zcta": "08817", "tract": "34023001502", "block_group": "340230015023" },
+  { "first": "James", "last": "Washington", "plain": ["James", "Washington"], "where": "Atlanta", "zcta": "30303", "tract": "13121003500", "block_group": "131210035001" },
+  { "first": "Mark", "last": "Luo", "plain": ["Mark", "Luo"], "where": "Winston-Salem", "zcta": "27101", "tract": "37067000100", "block_group": "370670001002" }
+]

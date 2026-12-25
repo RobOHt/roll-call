@@ -1,0 +1,383 @@
+{
+ "together": {
+  "predict_race": {
+   "original": {
+    "people": 39645,
+    "answered": 36026,
+    "right": 31273
+   },
+   "made_to_run": {
+    "people": 39645,
+    "answered": 39071,
+    "right": 27663
+   },
+   "fixed": {
+    "people": 39645,
+    "answered": 39601,
+    "right": 34407
+   }
+  },
+  "bisg": {
+   "original": {
+    "people": 39645,
+    "answered": 36762,
+    "right": 30444
+   },
+   "made_to_run": {
+    "people": 39645,
+    "answered": 36748,
+    "right": 21580
+   },
+   "fixed": {
+    "people": 39645,
+    "answered": 36762,
+    "right": 30444
+   }
+  },
+  "without_block_group": {
+   "original": {
+    "people": 3619,
+    "answered": 0,
+    "right": 0
+   },
+   "fixed": {
+    "people": 3619,
+    "answered": 3575,
+    "right": 3134
+   }
+  },
+  "with_block_group": {
+   "original": {
+    "people": 36026,
+    "answered": 36026,
+    "right": 31273
+   },
+   "fixed": {
+    "people": 36026,
+    "answered": 36026,
+    "right": 31273
+   }
+  },
+  "puerto_rico": {
+   "original": {
+    "people": 1229,
+    "answered": 495,
+    "right": 492
+   },
+   "fixed": {
+    "people": 1229,
+    "answered": 1203,
+    "right": 1191
+   }
+  },
+  "elsewhere": {
+   "asian": {
+    "original": {
+     "people": 1651,
+     "answered": 1539,
+     "right": 1328
+    },
+    "fixed": {
+     "people": 1651,
+     "answered": 1649,
+     "right": 1426
+    }
+   },
+   "black": {
+    "original": {
+     "people": 17335,
+     "answered": 16188,
+     "right": 13570
+    },
+    "fixed": {
+     "people": 17335,
+     "answered": 17326,
+     "right": 14440
+    }
+   },
+   "hispanic": {
+    "original": {
+     "people": 4503,
+     "answered": 4164,
+     "right": 3263
+    },
+    "fixed": {
+     "people": 4503,
+     "answered": 4502,
+     "right": 3532
+    }
+   },
+   "white": {
+    "original": {
+     "people": 14927,
+     "answered": 13640,
+     "right": 12620
+    },
+    "fixed": {
+     "people": 14927,
+     "answered": 14921,
+     "right": 13818
+    }
+   }
+  },
+  "largest_change_by_the_fix": {
+   "race": 0.0,
+   "bisg": 0.0
+  },
+  "other_guess_when_made_to_run": 8945
+ },
+ "one": {
+  "predict_race": {
+   "original": {
+    "people": 20000,
+    "answered": 18264,
+    "right": 15870
+   },
+   "made_to_run": {
+    "people": 20000,
+    "answered": 19728,
+    "right": 13844
+   },
+   "fixed": {
+    "people": 20000,
+    "answered": 19983,
+    "right": 17356
+   }
+  },
+  "bisg": {
+   "original": {
+    "people": 20000,
+    "answered": 18547,
+    "right": 15344
+   },
+   "made_to_run": {
+    "people": 20000,
+    "answered": 18540,
+    "right": 10913
+   },
+   "fixed": {
+    "people": 20000,
+    "answered": 18547,
+    "right": 15344
+   }
+  },
+  "without_block_group": {
+   "original": {
+    "people": 1736,
+    "answered": 0,
+    "right": 0
+   },
+   "fixed": {
+    "people": 1736,
+    "answered": 1719,
+    "right": 1486
+   }
+  },
+  "with_block_group": {
+   "original": {
+    "people": 18264,
+    "answered": 18264,
+    "right": 15870
+   },
+   "fixed": {
+    "people": 18264,
+    "answered": 18264,
+    "right": 15870
+   }
+  },
+  "puerto_rico": {
+   "original": {
+    "people": 355,
+    "answered": 147,
+    "right": 147
+   },
+   "fixed": {
+    "people": 355,
+    "answered": 350,
+    "right": 347
+   }
+  },
+  "elsewhere": {
+   "asian": {
+    "original": {
+     "people": 863,
+     "answered": 808,
+     "right": 693
+    },
+    "fixed": {
+     "people": 863,
+     "answered": 861,
+     "right": 736
+    }
+   },
+   "black": {
+    "original": {
+     "people": 8939,
+     "answered": 8334,
+     "right": 7014
+    },
+    "fixed": {
+     "people": 8939,
+     "answered": 8935,
+     "right": 7478
+    }
+   },
+   "hispanic": {
+    "original": {
+     "people": 2276,
+     "answered": 2109,
+     "right": 1655
+    },
+    "fixed": {
+     "people": 2276,
+     "answered": 2275,
+     "right": 1784
+    }
+   },
+   "white": {
+    "original": {
+     "people": 7567,
+     "answered": 6866,
+     "right": 6361
+    },
+    "fixed": {
+     "people": 7567,
+     "answered": 7562,
+     "right": 7011
+    }
+   }
+  },
+  "largest_change_by_the_fix": {
+   "race": 0.0,
+   "bisg": 0.0
+  },
+  "other_guess_when_made_to_run": 4644
+ },
+ "two": {
+  "predict_race": {
+   "original": {
+    "people": 20000,
+    "answered": 18078,
+    "right": 15686
+   },
+   "made_to_run": {
+    "people": 20000,
+    "answered": 19692,
+    "right": 14062
+   },
+   "fixed": {
+    "people": 20000,
+    "answered": 19973,
+    "right": 17368
+   }
+  },
+  "bisg": {
+   "original": {
+    "people": 20000,
+    "answered": 18548,
+    "right": 15370
+   },
+   "made_to_run": {
+    "people": 20000,
+    "answered": 18541,
+    "right": 10846
+   },
+   "fixed": {
+    "people": 20000,
+    "answered": 18548,
+    "right": 15370
+   }
+  },
+  "without_block_group": {
+   "original": {
+    "people": 1922,
+    "answered": 0,
+    "right": 0
+   },
+   "fixed": {
+    "people": 1922,
+    "answered": 1895,
+    "right": 1682
+   }
+  },
+  "with_block_group": {
+   "original": {
+    "people": 18078,
+    "answered": 18078,
+    "right": 15686
+   },
+   "fixed": {
+    "people": 18078,
+    "answered": 18078,
+    "right": 15686
+   }
+  },
+  "puerto_rico": {
+   "original": {
+    "people": 879,
+    "answered": 350,
+    "right": 347
+   },
+   "fixed": {
+    "people": 879,
+    "answered": 858,
+    "right": 849
+   }
+  },
+  "elsewhere": {
+   "asian": {
+    "original": {
+     "people": 792,
+     "answered": 735,
+     "right": 639
+    },
+    "fixed": {
+     "people": 792,
+     "answered": 792,
+     "right": 694
+    }
+   },
+   "black": {
+    "original": {
+     "people": 8554,
+     "answered": 7999,
+     "right": 6682
+    },
+    "fixed": {
+     "people": 8554,
+     "answered": 8549,
+     "right": 7098
+    }
+   },
+   "hispanic": {
+    "original": {
+     "people": 2262,
+     "answered": 2087,
+     "right": 1629
+    },
+    "fixed": {
+     "people": 2262,
+     "answered": 2262,
+     "right": 1772
+    }
+   },
+   "white": {
+    "original": {
+     "people": 7513,
+     "answered": 6907,
+     "right": 6389
+    },
+    "fixed": {
+     "people": 7513,
+     "answered": 7512,
+     "right": 6955
+    }
+   }
+  },
+  "largest_change_by_the_fix": {
+   "race": 0.0,
+   "bisg": 0.0
+  },
+  "other_guess_when_made_to_run": 4381
+ }
+}

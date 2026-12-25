@@ -1,0 +1,57 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fix:
+    name: The fix, Python ${{ matrix.python }}, Polars ${{ matrix.polars }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { python: '3.8', polars: '1.8.2' }
+          - { python: '3.12', polars: '1.31.0' }
+          - { python: '3.12', polars: '1.44.2' }
+          - { python: '3.12', polars: '2.0.0' }
+          - { python: '3.14', polars: '2.2.0' }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: RobOHt/pyethnicity
+          ref: answer-every-row
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: |
+          uv venv --python ${{ matrix.python }}
+          uv pip install polars==${{ matrix.polars }} pyarrow requests tqdm onnxruntime pytest
+          uv pip install --no-deps -e .
+          .venv/bin/python -m pytest -o addopts="" tests/test_missing_geography.py tests/test_name_spelling.py tests/test_row_order.py tests/test_every_function_runs.py
+
+  page:
+    name: The page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: uv run --python 3.12 --with polars==1.18.0 --with numpy==2.0.2 --with pytest pytest tests/test_engine.py
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist }
+
+  publish:
+    needs: page
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
