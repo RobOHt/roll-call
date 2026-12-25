@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Roll Call</title>
-    <meta name="description" content="pyethnicity estimates race so that lenders can be checked for bias. On 39,645 public PPP loans it returned nothing for one borrower in eleven. Here is why, and a tested fix." />
+    <meta name="description" content="pyethnicity estimates race so that lenders can be checked for bias. On 39,645 public PPP loans it returned nothing for one borrower in eleven, those whose address could not be placed. Here is why, and a tested fix." />
     <meta property="og:title" content="One borrower in eleven got no answer" />
     <meta property="og:description" content="What a race estimate for fair lending audits leaves out, measured on 39,645 public loans, with a tested fix." />
     <meta property="og:image" content="https://roboht.github.io/roll-call/share.png" />
@@ -26,21 +26,26 @@
         <div class="words">
           <h1>One borrower in eleven got no answer</h1>
           <p class="lead">
-            Most American lenders may not ask for an applicant's race, so an audit for bias estimates it from
-            the name and address. I gave pyethnicity, an open source package for this, 39,645 people with
-            public PPP loans. When the Census Bureau's geocoder could not place an address, the
-            copy on <a href="https://github.com/armilla-assurance/pyethnicity">Armilla's GitHub</a> returned
-            nothing, although it had the ZIP code.
+            Outside mortgages, American lenders may generally not ask for an applicant's race, so an audit for
+            bias estimates it from the name and address. I ran pyethnicity, an open source package for this, on
+            39,645 public PPP loans. When the Census Bureau's geocoder could not place an address and the block
+            group stayed empty, the copy on
+            <a href="https://github.com/armilla-assurance/pyethnicity">Armilla's GitHub</a> returned nothing,
+            although it had the ZIP code.
+          </p>
+          <p class="aside">
+            The bug comes from the original package. Nobody at Armilla wrote it, and I do not know whether they
+            use the package in their work.
           </p>
           <div class="switch" role="group" aria-label="Which copy to show">
             <button type="button" data-copy="original" aria-pressed="true">Armilla's copy</button>
             <button type="button" data-copy="fixed" aria-pressed="false">With the fix</button>
           </div>
-          <p id="tally" aria-live="polite"><b>3,619</b> of 39,645 people have no answer from <code>predict_race()</code></p>
+          <p id="tally" aria-live="polite"><b>3,619</b> of 39,645 loans have no answer from <code>predict_race()</code></p>
         </div>
         <figure>
           <svg id="crowd" role="img" aria-label="200 figures, 18 of them empty"></svg>
-          <figcaption>Each figure stands for about 200 borrowers. The empty ones got no answer.</figcaption>
+          <figcaption>Each figure stands for about 200 loans. The empty ones got no answer.</figcaption>
         </figure>
       </section>
 
@@ -48,23 +53,59 @@
         <dl>
           <div>
             <dt>44</dt>
-            <dd>people are still without an answer after the fix. Before it, there were 3,619.</dd>
+            <dd>loans are still without an answer after the fix. Before it, there were 3,619.</dd>
           </div>
           <div>
-            <dt>87.7%</dt>
-            <dd>of the answers that came back are right. For everyone else it is 86.8%.</dd>
+            <dt>84.9%</dt>
+            <dd>of the answers that came back are right, leaving out Puerto Rico. Of all the others 86.6% are.</dd>
           </div>
           <div>
             <dt>0</dt>
-            <dd>answers changed for the 36,026 people who already had one.</dd>
+            <dd>answers changed for the 36,024 loans that already had one.</dd>
           </div>
         </dl>
+      </section>
+
+      <section class="band who" id="who">
+        <div class="words">
+          <h2>Hispanic borrowers went missing most</h2>
+          <p>
+            18.6% of them had no answer, against 6.6% to 8.7% of the other groups. The difference is Puerto Rico,
+            where the geocoder could not place 60% of the addresses. Elsewhere the groups are close.
+          </p>
+          <p>
+            An answer that comes back rests on a larger area than a block group, so it is a little rougher. That
+            shows most for Black borrowers, where 76.4% are right and not 83.8%.
+          </p>
+        </div>
+        <table id="groups">
+          <caption>The first four rows leave out Puerto Rico.</caption>
+          <thead>
+            <tr>
+              <th scope="col">What they had reported</th>
+              <th scope="col">Address not placed, so no answer</th>
+              <th scope="col">Still none with the fix</th>
+              <th scope="col">Right, of those that came back</th>
+              <th scope="col">Right, of all the others</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Asian</th><td style="--w: 6.8%"><b>6.8%</b> 112 of 1,651</td><td>2</td><td>89.1%</td><td>86.3%</td></tr>
+            <tr><th scope="row">Black</th><td style="--w: 6.6%"><b>6.6%</b> 1,147 of 17,335</td><td>9</td><td>76.4%</td><td>83.8%</td></tr>
+            <tr><th scope="row">Hispanic</th><td style="--w: 7.5%"><b>7.5%</b> 339 of 4,503</td><td>1</td><td>79.6%</td><td>78.4%</td></tr>
+            <tr><th scope="row">White</th><td style="--w: 8.6%"><b>8.6%</b> 1,287 of 14,927</td><td>6</td><td>93.5%</td><td>92.5%</td></tr>
+            <tr class="island"><th scope="row">Anyone in Puerto Rico</th><td style="--w: 59.7%"><b>59.7%</b> 734 of 1,229</td><td>26</td><td>98.7%</td><td>99.4%</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section class="band try" id="try">
         <div class="words">
           <h2>Try it on one person</h2>
-          <p>Take away the block group, or write a name the way its owner does. Both copies are the real package.</p>
+          <p>
+            Take away the block group, or write a name the way its owner does. Both copies are the real package.
+            The results are odds for checking a whole portfolio, and they do not tell you who somebody is.
+          </p>
         </div>
         <form id="person" autocomplete="off">
           <fieldset class="people">
@@ -80,7 +121,11 @@
             <legend>What the geocoder found</legend>
             <label><input type="radio" name="found" value="block group" /><span>Block group</span></label>
             <label><input type="radio" name="found" value="tract" checked /><span>Only the tract</span></label>
-            <label><input type="radio" name="found" value="zip" /><span>Nothing, just the ZIP</span></label>
+            <label><input type="radio" name="found" value="zip" /><span>Neither</span></label>
+            <p>
+              The package gets a column for the ZIP code, the tract and the block group, and what was not found is
+              empty. With only a ZIP code column Armilla's copy answers too.
+            </p>
           </fieldset>
         </form>
         <div class="answers">
@@ -103,21 +148,21 @@
 
       <section class="band upgrade" id="polars-2">
         <div class="words">
-          <h2>The next upgrade would give people each other's answers</h2>
+          <h2>A quick upgrade would give people each other's answers</h2>
           <p>
-            The package does not import on Polars 2, which came out in October. The obvious repair is to fix
-            whatever raises an error. After that everything runs, and nobody is told that most estimates were
-            made with somebody else's address.
+            The package does not import on Polars 2, which came out in October. The quick repair is to fix whatever
+            raises an error, so I made a copy like that to see. Everything runs, and nothing says that most
+            estimates were made with somebody else's address.
           </p>
           <p>
             The package multiplies the odds for a name by the odds for a place, row by row. Since Polars 2 a
-            left join may return its rows in any order. The
+            left join on a lazy frame may return its rows in any order. The
             <a href="https://docs.pola.rs/releases/upgrade/2/">upgrade guide</a> warns that this is "easy to miss
             since nothing about the query looks order-sensitive". The fix keeps the order in every join that
             the results depend on.
           </p>
           <div class="bars">
-            <h3>How often <code>bisg()</code> picks the group that the borrower reported</h3>
+            <h3>How often <code>bisg()</code> picks the group that the borrower had reported</h3>
             <p><span>Polars 1.31, as it is</span><b style="--w: 82.8%">82.8%</b></p>
             <p class="bad"><span>Polars 2.2, errors fixed</span><b style="--w: 58.7%">58.7%</b></p>
             <p><span>Polars 2.2, with the fix</span><b style="--w: 82.8%">82.8%</b></p>
@@ -157,8 +202,8 @@
           <li>
             <h3>Rows were trusted to stay in place</h3>
             <p>
-              That held on Polars 1 and does not on Polars 2. Joins now go through one small function that puts
-              the rows back in order.
+              That held on Polars 1 and does not on Polars 2. The joins inside now go through one small function
+              that keeps every row in its place.
             </p>
             <pre><code><del>-    geo.join(tracts, how="left")</del>
 <ins>+    _left_join(geo, tracts)</ins></code></pre>
@@ -170,34 +215,37 @@
         <h2>How I measured this</h2>
         <div class="columns">
           <p>
-            <b>The people.</b> Two random samples of 20,000 from the
-            <a href="https://data.sba.gov/dataset/ppp-foia">public PPP loan file</a>, 39,645 different people
-            together. I took single owners who had reported a race or Hispanic origin, because their own answer
-            is what I compare with, and who had a name and street address that I could use. No name from the file is on this page or in the code.
+            <b>The loans.</b> Two random samples of 20,000 from the
+            <a href="https://data.sba.gov/dataset/ppp-foia">public PPP loan file</a>, 39,645 different loans to
+            about 39,200 people. I took single owners who had reported a race or Hispanic origin, because their own
+            answer is what I compare with. No name from the file is on this page or in the code.
+          </p>
+          <p>
+            <b>Who I left out.</b> To tell people from businesses I kept names whose first word is in the package's
+            own table of first names. It lacks the first name of 19% of Black and 20% of Asian owners, 10% of
+            Hispanic and 6% of white ones, and some of those are businesses. <code>bifsg()</code> has no answer for
+            them, with or without the fix.
           </p>
           <p>
             <b>The addresses.</b> The Census Bureau's own geocoder looked up every one and could not place 3,619.
-            In Puerto Rico it failed for 60% of the people. Elsewhere it failed for 7.5%, and for between 6.6%
-            and 8.6% of every group.
+            The package then got the ZIP code, and empty tract and block group columns.
           </p>
           <p>
-            <b>Right</b> means that the group with the highest odds is the one that the person reported. These are
-            odds for checking a whole portfolio. They do not tell you who somebody is.
+            <b>Right</b> means that the group with the highest odds is the one that the borrower had reported.
           </p>
           <p>
             <b>Accents.</b> I cannot say how many people they cost. My samples of the loan file have no accents
             at all, only a few names with a question mark where one used to be. Forms that people fill in
-            themselves do have them.
+            themselves do have them. The fix changes the answer for such a name, because the original read García
+            as garca.
           </p>
           <p>
-            <b>The fix</b> comes with 49 tests. The original fails 23 of them on Polars 1.31. With the fix all pass
+            <b>The fix</b> comes with 50 tests. The original fails 24 of them on Polars 1.31. With the fix all pass
             from Python 3.8 to 3.14 and from Polars 1.8 to 2.2.
           </p>
           <p>
-            <b>Where it comes from.</b> Nobody at Armilla wrote these bugs. They are in the
-            <a href="https://github.com/CangyuanLi/pyethnicity">original package</a>, whose latest release has the
-            first two and does not import on Polars 2 either. I do not know whether Armilla uses the package in
-            its assessments.
+            <b>The original package</b> is <a href="https://github.com/CangyuanLi/pyethnicity">by Cangyuan Li</a>.
+            Its latest release has the first two causes as well, and does not import on Polars 2 either.
           </p>
         </div>
       </section>

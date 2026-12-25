@@ -149,6 +149,7 @@ function draw(name: string, attributes: Record<string, string | number>, text?: 
   const post = (message: ToWorker) => worker?.postMessage(message)
 
   function ask() {
+    asked += 1 // an answer to an earlier question is no longer wanted
     const who = person()
     const home = people.some((p) => p.zcta === who.zcta)
     for (const radio of form.querySelectorAll<HTMLInputElement>('[name=found]')) radio.disabled = !home && radio.value !== 'zip'
@@ -163,7 +164,6 @@ function draw(name: string, attributes: Record<string, string | number>, text?: 
       show(undefined)
       tell('Give a first name, a last name and a ZIP code with five digits.')
     } else if (ready) {
-      asked += 1
       show(undefined)
       post({ kind: 'ask', id: asked, person: { ...who } })
     } else {

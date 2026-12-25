@@ -1,0 +1,85 @@
+diff --git a/src/pyethnicity/_bayesian_models.py b/src/pyethnicity/_bayesian_models.py
+index 43874f2..43df35a 100644
+--- a/src/pyethnicity/_bayesian_models.py
++++ b/src/pyethnicity/_bayesian_models.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import functools
+ import string
+ import typing
+ from collections.abc import Iterable
+@@ -63,7 +64,7 @@ def _waterfall_join(
+     right_on: str,
+     how: WaterfallJoinType = "left",
+ ) -> pl.LazyFrame:
+-    left = left.with_row_count("index")
++    left = left.with_row_index("index")
+     seen: List[int] = []
+     outputs: List[pl.LazyFrame] = []
+ 
+@@ -87,7 +88,7 @@ def _waterfall_fill(exprs: pl.Expr) -> pl.Expr:
+     def func(acc: pl.Expr, x: pl.Expr):
+         return pl.when(acc.is_null()).then(x).otherwise(acc)
+ 
+-    return pl.reduce(function=func, exprs=exprs)
++    return functools.reduce(func, [pl.col(e) for e in exprs])
+ 
+ 
+ def _sort_geo_cols(cols: Tuple[str, ...]) -> List[str]:
+@@ -266,7 +267,7 @@ def _bisg_internal(
+         .drop_nulls(subset=["last_name_raw"])
+         .filter(~pl.all_horizontal(pl.col(valid_geo_types).is_null()))
+         .unique()
+-        .with_row_count("index")
++        .with_row_index("index")
+         .pipe(_split_name, "last_name_raw")
+         .with_columns(
+             pl.col("last_name_raw", "last_name_raw_1", "last_name_raw_2")
+@@ -486,7 +487,7 @@ def _bifsg_internal(
+         .drop_nulls(subset=["last_name_raw"])
+         .filter(~pl.all_horizontal(pl.col(valid_geo_types).is_null()))
+         .unique()
+-        .with_row_count("index")
++        .with_row_index("index")
+         .pipe(_split_name, "last_name_raw")
+         .with_columns(
+             pl.col(
+diff --git a/src/pyethnicity/utils/types.py b/src/pyethnicity/utils/types.py
+index 267c3a1..7d662cf 100644
+--- a/src/pyethnicity/utils/types.py
++++ b/src/pyethnicity/utils/types.py
+@@ -2,7 +2,7 @@ from __future__ import annotations
+ 
+ from typing import Literal, Union
+ 
+-from polars.series.series import ArrayLike
++from polars._typing import ArrayLike
+ 
+ Name = Union[str, ArrayLike]
+ Geography = Union[int, str, ArrayLike]
+diff --git a/src/pyethnicity/utils/utils.py b/src/pyethnicity/utils/utils.py
+index da49175..3b89e24 100644
+--- a/src/pyethnicity/utils/utils.py
++++ b/src/pyethnicity/utils/utils.py
+@@ -4,9 +4,6 @@ from typing import SupportsFloat, SupportsIndex, Union, List, Sequence, Iterable
+ 
+ import polars as pl
+ import requests
+-from polars._utils.parse.expr import parse_into_list_of_expressions
+-from polars._utils.wrap import wrap_expr
+-from polars.type_aliases import IntoExpr
+ 
+ from .paths import DAT_PATH
+ from .types import ArrayLike
+@@ -68,8 +65,8 @@ def _download(path: str):
+         f.write(r.content)
+ 
+ 
+-def _sum_horizontal(*exprs: Union[IntoExpr, Iterable[IntoExpr]]) -> pl.Expr:
+-    exprs = [wrap_expr(e) for e in parse_into_list_of_expressions(*exprs)]
++def _sum_horizontal(*exprs: Union[str, pl.Expr]) -> pl.Expr:
++    exprs = [pl.col(e) if isinstance(e, str) else e for e in exprs]
+ 
+     return (
+         pl.when(pl.all_horizontal(e.is_null() for e in exprs))

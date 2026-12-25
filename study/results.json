@@ -1,121 +1,270 @@
 {
  "together": {
+  "different_people": 39236,
   "predict_race": {
    "original": {
-    "people": 39645,
-    "answered": 36026,
+    "loans": 39645,
+    "answered": 36024,
     "right": 31273
    },
    "made_to_run": {
-    "people": 39645,
-    "answered": 39071,
+    "loans": 39645,
+    "answered": 39069,
     "right": 27663
    },
    "fixed": {
-    "people": 39645,
+    "loans": 39645,
     "answered": 39601,
     "right": 34407
    }
   },
   "bisg": {
    "original": {
-    "people": 39645,
+    "loans": 39645,
     "answered": 36762,
     "right": 30444
    },
    "made_to_run": {
-    "people": 39645,
+    "loans": 39645,
     "answered": 36748,
     "right": 21580
    },
    "fixed": {
-    "people": 39645,
+    "loans": 39645,
     "answered": 36762,
     "right": 30444
    }
   },
-  "without_block_group": {
-   "original": {
-    "people": 3619,
-    "answered": 0,
-    "right": 0
+  "block_group": {
+   "found": {
+    "original": {
+     "loans": 36026,
+     "answered": 36024,
+     "right": 31273
+    },
+    "fixed": {
+     "loans": 36026,
+     "answered": 36026,
+     "right": 31273
+    }
    },
-   "fixed": {
-    "people": 3619,
-    "answered": 3575,
-    "right": 3134
-   }
-  },
-  "with_block_group": {
-   "original": {
-    "people": 36026,
-    "answered": 36026,
-    "right": 31273
-   },
-   "fixed": {
-    "people": 36026,
-    "answered": 36026,
-    "right": 31273
-   }
-  },
-  "puerto_rico": {
-   "original": {
-    "people": 1229,
-    "answered": 495,
-    "right": 492
-   },
-   "fixed": {
-    "people": 1229,
-    "answered": 1203,
-    "right": 1191
+   "not_found": {
+    "original": {
+     "loans": 3619,
+     "answered": 0,
+     "right": 0
+    },
+    "fixed": {
+     "loans": 3619,
+     "answered": 3575,
+     "right": 3134
+    }
    }
   },
   "elsewhere": {
-   "asian": {
+   "found": {
     "original": {
-     "people": 1651,
-     "answered": 1539,
-     "right": 1328
+     "loans": 35531,
+     "answered": 35529,
+     "right": 30781
     },
     "fixed": {
-     "people": 1651,
-     "answered": 1649,
-     "right": 1426
+     "loans": 35531,
+     "answered": 35531,
+     "right": 30781
+    }
+   },
+   "not_found": {
+    "original": {
+     "loans": 2885,
+     "answered": 0,
+     "right": 0
+    },
+    "fixed": {
+     "loans": 2885,
+     "answered": 2867,
+     "right": 2435
+    }
+   }
+  },
+  "puerto_rico": {
+   "found": {
+    "original": {
+     "loans": 495,
+     "answered": 495,
+     "right": 492
+    },
+    "fixed": {
+     "loans": 495,
+     "answered": 495,
+     "right": 492
+    }
+   },
+   "not_found": {
+    "original": {
+     "loans": 734,
+     "answered": 0,
+     "right": 0
+    },
+    "fixed": {
+     "loans": 734,
+     "answered": 708,
+     "right": 699
+    }
+   }
+  },
+  "elsewhere_by_group": {
+   "asian": {
+    "found": {
+     "original": {
+      "loans": 1539,
+      "answered": 1539,
+      "right": 1328
+     },
+     "fixed": {
+      "loans": 1539,
+      "answered": 1539,
+      "right": 1328
+     }
+    },
+    "not_found": {
+     "original": {
+      "loans": 112,
+      "answered": 0,
+      "right": 0
+     },
+     "fixed": {
+      "loans": 112,
+      "answered": 110,
+      "right": 98
+     }
+    }
+   },
+   "black": {
+    "found": {
+     "original": {
+      "loans": 16188,
+      "answered": 16187,
+      "right": 13570
+     },
+     "fixed": {
+      "loans": 16188,
+      "answered": 16188,
+      "right": 13570
+     }
+    },
+    "not_found": {
+     "original": {
+      "loans": 1147,
+      "answered": 0,
+      "right": 0
+     },
+     "fixed": {
+      "loans": 1147,
+      "answered": 1138,
+      "right": 870
+     }
+    }
+   },
+   "hispanic": {
+    "found": {
+     "original": {
+      "loans": 4164,
+      "answered": 4164,
+      "right": 3263
+     },
+     "fixed": {
+      "loans": 4164,
+      "answered": 4164,
+      "right": 3263
+     }
+    },
+    "not_found": {
+     "original": {
+      "loans": 339,
+      "answered": 0,
+      "right": 0
+     },
+     "fixed": {
+      "loans": 339,
+      "answered": 338,
+      "right": 269
+     }
+    }
+   },
+   "white": {
+    "found": {
+     "original": {
+      "loans": 13640,
+      "answered": 13639,
+      "right": 12620
+     },
+     "fixed": {
+      "loans": 13640,
+      "answered": 13640,
+      "right": 12620
+     }
+    },
+    "not_found": {
+     "original": {
+      "loans": 1287,
+      "answered": 0,
+      "right": 0
+     },
+     "fixed": {
+      "loans": 1287,
+      "answered": 1281,
+      "right": 1198
+     }
+    }
+   }
+  },
+  "everywhere_by_group": {
+   "asian": {
+    "original": {
+     "loans": 1653,
+     "answered": 1540,
+     "right": 1329
+    },
+    "fixed": {
+     "loans": 1653,
+     "answered": 1651,
+     "right": 1428
     }
    },
    "black": {
     "original": {
-     "people": 17335,
-     "answered": 16188,
+     "loans": 17335,
+     "answered": 16187,
      "right": 13570
     },
     "fixed": {
-     "people": 17335,
+     "loans": 17335,
      "answered": 17326,
      "right": 14440
     }
    },
    "hispanic": {
     "original": {
-     "people": 4503,
-     "answered": 4164,
-     "right": 3263
+     "loans": 5720,
+     "answered": 4656,
+     "right": 3754
     },
     "fixed": {
-     "people": 4503,
-     "answered": 4502,
-     "right": 3532
+     "loans": 5720,
+     "answered": 5693,
+     "right": 4721
     }
    },
    "white": {
     "original": {
-     "people": 14927,
-     "answered": 13640,
+     "loans": 14937,
+     "answered": 13641,
      "right": 12620
     },
     "fixed": {
-     "people": 14927,
-     "answered": 14921,
+     "loans": 14937,
+     "answered": 14931,
      "right": 13818
     }
    }
@@ -124,125 +273,274 @@
    "race": 0.0,
    "bisg": 0.0
   },
-  "other_guess_when_made_to_run": 8945
+  "other_guess_when_made_to_run": 8943
  },
  "one": {
+  "different_people": 19808,
   "predict_race": {
    "original": {
-    "people": 20000,
+    "loans": 20000,
     "answered": 18264,
     "right": 15870
    },
    "made_to_run": {
-    "people": 20000,
+    "loans": 20000,
     "answered": 19728,
     "right": 13844
    },
    "fixed": {
-    "people": 20000,
+    "loans": 20000,
     "answered": 19983,
     "right": 17356
    }
   },
   "bisg": {
    "original": {
-    "people": 20000,
+    "loans": 20000,
     "answered": 18547,
     "right": 15344
    },
    "made_to_run": {
-    "people": 20000,
+    "loans": 20000,
     "answered": 18540,
     "right": 10913
    },
    "fixed": {
-    "people": 20000,
+    "loans": 20000,
     "answered": 18547,
     "right": 15344
    }
   },
-  "without_block_group": {
-   "original": {
-    "people": 1736,
-    "answered": 0,
-    "right": 0
+  "block_group": {
+   "found": {
+    "original": {
+     "loans": 18264,
+     "answered": 18264,
+     "right": 15870
+    },
+    "fixed": {
+     "loans": 18264,
+     "answered": 18264,
+     "right": 15870
+    }
    },
-   "fixed": {
-    "people": 1736,
-    "answered": 1719,
-    "right": 1486
-   }
-  },
-  "with_block_group": {
-   "original": {
-    "people": 18264,
-    "answered": 18264,
-    "right": 15870
-   },
-   "fixed": {
-    "people": 18264,
-    "answered": 18264,
-    "right": 15870
-   }
-  },
-  "puerto_rico": {
-   "original": {
-    "people": 355,
-    "answered": 147,
-    "right": 147
-   },
-   "fixed": {
-    "people": 355,
-    "answered": 350,
-    "right": 347
+   "not_found": {
+    "original": {
+     "loans": 1736,
+     "answered": 0,
+     "right": 0
+    },
+    "fixed": {
+     "loans": 1736,
+     "answered": 1719,
+     "right": 1486
+    }
    }
   },
   "elsewhere": {
+   "found": {
+    "original": {
+     "loans": 18117,
+     "answered": 18117,
+     "right": 15723
+    },
+    "fixed": {
+     "loans": 18117,
+     "answered": 18117,
+     "right": 15723
+    }
+   },
+   "not_found": {
+    "original": {
+     "loans": 1528,
+     "answered": 0,
+     "right": 0
+    },
+    "fixed": {
+     "loans": 1528,
+     "answered": 1516,
+     "right": 1286
+    }
+   }
+  },
+  "puerto_rico": {
+   "found": {
+    "original": {
+     "loans": 147,
+     "answered": 147,
+     "right": 147
+    },
+    "fixed": {
+     "loans": 147,
+     "answered": 147,
+     "right": 147
+    }
+   },
+   "not_found": {
+    "original": {
+     "loans": 208,
+     "answered": 0,
+     "right": 0
+    },
+    "fixed": {
+     "loans": 208,
+     "answered": 203,
+     "right": 200
+    }
+   }
+  },
+  "elsewhere_by_group": {
+   "asian": {
+    "found": {
+     "original": {
+      "loans": 808,
+      "answered": 808,
+      "right": 693
+     },
+     "fixed": {
+      "loans": 808,
+      "answered": 808,
+      "right": 693
+     }
+    },
+    "not_found": {
+     "original": {
+      "loans": 55,
+      "answered": 0,
+      "right": 0
+     },
+     "fixed": {
+      "loans": 55,
+      "answered": 53,
+      "right": 43
+     }
+    }
+   },
+   "black": {
+    "found": {
+     "original": {
+      "loans": 8334,
+      "answered": 8334,
+      "right": 7014
+     },
+     "fixed": {
+      "loans": 8334,
+      "answered": 8334,
+      "right": 7014
+     }
+    },
+    "not_found": {
+     "original": {
+      "loans": 605,
+      "answered": 0,
+      "right": 0
+     },
+     "fixed": {
+      "loans": 605,
+      "answered": 601,
+      "right": 464
+     }
+    }
+   },
+   "hispanic": {
+    "found": {
+     "original": {
+      "loans": 2109,
+      "answered": 2109,
+      "right": 1655
+     },
+     "fixed": {
+      "loans": 2109,
+      "answered": 2109,
+      "right": 1655
+     }
+    },
+    "not_found": {
+     "original": {
+      "loans": 167,
+      "answered": 0,
+      "right": 0
+     },
+     "fixed": {
+      "loans": 167,
+      "answered": 166,
+      "right": 129
+     }
+    }
+   },
+   "white": {
+    "found": {
+     "original": {
+      "loans": 6866,
+      "answered": 6866,
+      "right": 6361
+     },
+     "fixed": {
+      "loans": 6866,
+      "answered": 6866,
+      "right": 6361
+     }
+    },
+    "not_found": {
+     "original": {
+      "loans": 701,
+      "answered": 0,
+      "right": 0
+     },
+     "fixed": {
+      "loans": 701,
+      "answered": 696,
+      "right": 650
+     }
+    }
+   }
+  },
+  "everywhere_by_group": {
    "asian": {
     "original": {
-     "people": 863,
+     "loans": 863,
      "answered": 808,
      "right": 693
     },
     "fixed": {
-     "people": 863,
+     "loans": 863,
      "answered": 861,
      "right": 736
     }
    },
    "black": {
     "original": {
-     "people": 8939,
+     "loans": 8939,
      "answered": 8334,
      "right": 7014
     },
     "fixed": {
-     "people": 8939,
+     "loans": 8939,
      "answered": 8935,
      "right": 7478
     }
    },
    "hispanic": {
     "original": {
-     "people": 2276,
-     "answered": 2109,
-     "right": 1655
+     "loans": 2629,
+     "answered": 2256,
+     "right": 1802
     },
     "fixed": {
-     "people": 2276,
-     "answered": 2275,
-     "right": 1784
+     "loans": 2629,
+     "answered": 2623,
+     "right": 2131
     }
    },
    "white": {
     "original": {
-     "people": 7567,
+     "loans": 7569,
      "answered": 6866,
      "right": 6361
     },
     "fixed": {
-     "people": 7567,
-     "answered": 7562,
+     "loans": 7569,
+     "answered": 7564,
      "right": 7011
     }
    }
@@ -254,122 +552,271 @@
   "other_guess_when_made_to_run": 4644
  },
  "two": {
+  "different_people": 19821,
   "predict_race": {
    "original": {
-    "people": 20000,
-    "answered": 18078,
+    "loans": 20000,
+    "answered": 18076,
     "right": 15686
    },
    "made_to_run": {
-    "people": 20000,
-    "answered": 19692,
+    "loans": 20000,
+    "answered": 19690,
     "right": 14062
    },
    "fixed": {
-    "people": 20000,
+    "loans": 20000,
     "answered": 19973,
     "right": 17368
    }
   },
   "bisg": {
    "original": {
-    "people": 20000,
+    "loans": 20000,
     "answered": 18548,
     "right": 15370
    },
    "made_to_run": {
-    "people": 20000,
+    "loans": 20000,
     "answered": 18541,
     "right": 10846
    },
    "fixed": {
-    "people": 20000,
+    "loans": 20000,
     "answered": 18548,
     "right": 15370
    }
   },
-  "without_block_group": {
-   "original": {
-    "people": 1922,
-    "answered": 0,
-    "right": 0
+  "block_group": {
+   "found": {
+    "original": {
+     "loans": 18078,
+     "answered": 18076,
+     "right": 15686
+    },
+    "fixed": {
+     "loans": 18078,
+     "answered": 18078,
+     "right": 15686
+    }
    },
-   "fixed": {
-    "people": 1922,
-    "answered": 1895,
-    "right": 1682
-   }
-  },
-  "with_block_group": {
-   "original": {
-    "people": 18078,
-    "answered": 18078,
-    "right": 15686
-   },
-   "fixed": {
-    "people": 18078,
-    "answered": 18078,
-    "right": 15686
-   }
-  },
-  "puerto_rico": {
-   "original": {
-    "people": 879,
-    "answered": 350,
-    "right": 347
-   },
-   "fixed": {
-    "people": 879,
-    "answered": 858,
-    "right": 849
+   "not_found": {
+    "original": {
+     "loans": 1922,
+     "answered": 0,
+     "right": 0
+    },
+    "fixed": {
+     "loans": 1922,
+     "answered": 1895,
+     "right": 1682
+    }
    }
   },
   "elsewhere": {
-   "asian": {
+   "found": {
     "original": {
-     "people": 792,
-     "answered": 735,
-     "right": 639
+     "loans": 17728,
+     "answered": 17726,
+     "right": 15339
     },
     "fixed": {
-     "people": 792,
-     "answered": 792,
-     "right": 694
+     "loans": 17728,
+     "answered": 17728,
+     "right": 15339
+    }
+   },
+   "not_found": {
+    "original": {
+     "loans": 1393,
+     "answered": 0,
+     "right": 0
+    },
+    "fixed": {
+     "loans": 1393,
+     "answered": 1387,
+     "right": 1180
+    }
+   }
+  },
+  "puerto_rico": {
+   "found": {
+    "original": {
+     "loans": 350,
+     "answered": 350,
+     "right": 347
+    },
+    "fixed": {
+     "loans": 350,
+     "answered": 350,
+     "right": 347
+    }
+   },
+   "not_found": {
+    "original": {
+     "loans": 529,
+     "answered": 0,
+     "right": 0
+    },
+    "fixed": {
+     "loans": 529,
+     "answered": 508,
+     "right": 502
+    }
+   }
+  },
+  "elsewhere_by_group": {
+   "asian": {
+    "found": {
+     "original": {
+      "loans": 735,
+      "answered": 735,
+      "right": 639
+     },
+     "fixed": {
+      "loans": 735,
+      "answered": 735,
+      "right": 639
+     }
+    },
+    "not_found": {
+     "original": {
+      "loans": 57,
+      "answered": 0,
+      "right": 0
+     },
+     "fixed": {
+      "loans": 57,
+      "answered": 57,
+      "right": 55
+     }
+    }
+   },
+   "black": {
+    "found": {
+     "original": {
+      "loans": 7999,
+      "answered": 7998,
+      "right": 6682
+     },
+     "fixed": {
+      "loans": 7999,
+      "answered": 7999,
+      "right": 6682
+     }
+    },
+    "not_found": {
+     "original": {
+      "loans": 555,
+      "answered": 0,
+      "right": 0
+     },
+     "fixed": {
+      "loans": 555,
+      "answered": 550,
+      "right": 416
+     }
+    }
+   },
+   "hispanic": {
+    "found": {
+     "original": {
+      "loans": 2087,
+      "answered": 2087,
+      "right": 1629
+     },
+     "fixed": {
+      "loans": 2087,
+      "answered": 2087,
+      "right": 1629
+     }
+    },
+    "not_found": {
+     "original": {
+      "loans": 175,
+      "answered": 0,
+      "right": 0
+     },
+     "fixed": {
+      "loans": 175,
+      "answered": 175,
+      "right": 143
+     }
+    }
+   },
+   "white": {
+    "found": {
+     "original": {
+      "loans": 6907,
+      "answered": 6906,
+      "right": 6389
+     },
+     "fixed": {
+      "loans": 6907,
+      "answered": 6907,
+      "right": 6389
+     }
+    },
+    "not_found": {
+     "original": {
+      "loans": 606,
+      "answered": 0,
+      "right": 0
+     },
+     "fixed": {
+      "loans": 606,
+      "answered": 605,
+      "right": 566
+     }
+    }
+   }
+  },
+  "everywhere_by_group": {
+   "asian": {
+    "original": {
+     "loans": 794,
+     "answered": 736,
+     "right": 640
+    },
+    "fixed": {
+     "loans": 794,
+     "answered": 794,
+     "right": 696
     }
    },
    "black": {
     "original": {
-     "people": 8554,
-     "answered": 7999,
+     "loans": 8554,
+     "answered": 7998,
      "right": 6682
     },
     "fixed": {
-     "people": 8554,
+     "loans": 8554,
      "answered": 8549,
      "right": 7098
     }
    },
    "hispanic": {
     "original": {
-     "people": 2262,
-     "answered": 2087,
-     "right": 1629
+     "loans": 3131,
+     "answered": 2434,
+     "right": 1975
     },
     "fixed": {
-     "people": 2262,
-     "answered": 2262,
-     "right": 1772
+     "loans": 3131,
+     "answered": 3110,
+     "right": 2619
     }
    },
    "white": {
     "original": {
-     "people": 7513,
-     "answered": 6907,
+     "loans": 7521,
+     "answered": 6908,
      "right": 6389
     },
     "fixed": {
-     "people": 7513,
-     "answered": 7512,
+     "loans": 7521,
+     "answered": 7520,
      "right": 6955
     }
    }
@@ -378,6 +825,20 @@
    "race": 0.0,
    "bisg": 0.0
   },
-  "other_guess_when_made_to_run": 4381
+  "other_guess_when_made_to_run": 4379
+ },
+ "first_names": {
+  "known": {
+   "asian": 3608,
+   "black": 37661,
+   "hispanic": 12539,
+   "white": 32536
+  },
+  "unknown": {
+   "asian": 922,
+   "black": 8904,
+   "hispanic": 1444,
+   "white": 2195
+  }
  }
 }

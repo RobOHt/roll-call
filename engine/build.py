@@ -25,7 +25,7 @@ HERE = Path(__file__).parent
 OUT = HERE.parent / "public" / "engine"
 COPIES = {
     "original": ("https://github.com/armilla-assurance/pyethnicity", "8b0b84f"),
-    "fixed": ("https://github.com/RobOHt/pyethnicity", "705cb7a"),
+    "fixed": ("https://github.com/RobOHt/pyethnicity", "a845c1b"),
 }
 sys.path.insert(0, str(HERE))
 import bridge  # noqa: E402

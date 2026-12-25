@@ -61,6 +61,7 @@ code { font-family: var(--mono); font-size: 0.88em; overflow-wrap: anywhere; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-top: clamp(14px, 2vw, 28px); }
 .lead { margin-top: 22px; font-size: 18px; }
+.aside { margin-top: 12px; color: var(--soft); font-size: 16px; }
 .switch { display: inline-flex; margin-top: 28px; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
 .switch button { border: 0; background: none; color: inherit; font: 700 16px/1 'Libre Franklin', sans-serif; padding: 14px 20px; cursor: pointer; }
 .switch button[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
@@ -81,6 +82,17 @@ figcaption { margin-top: 14px; color: var(--soft); font-size: 15px; max-width: 6
 .facts dt { font-size: clamp(34px, 4vw, 50px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
 .facts dd { margin-top: 6px; color: var(--soft); max-width: 34ch; }
 
+.who { background: var(--panel); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
+.who .words p { margin-top: 14px; }
+#groups caption { caption-side: bottom; text-align: left; padding-top: 12px; color: var(--soft); font-size: 15px; }
+#groups thead th { vertical-align: bottom; line-height: 1.25; border-bottom-color: var(--ink); }
+#groups thead th:nth-child(2) { width: 34%; }
+#groups tbody th, #groups tbody td { height: auto; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); vertical-align: middle; color: var(--ink); font-size: 16px; }
+#groups tbody td:nth-child(2) { color: var(--soft); font-size: 15px; }
+#groups tbody td:nth-child(2) b { color: var(--gone); font-size: 18px; margin-right: 6px; }
+#groups tbody td:nth-child(2)::after { content: ''; display: block; height: 6px; width: var(--w); min-width: 3px; margin-top: 6px; background: var(--gone); }
+#groups .island th, #groups .island td { border-bottom: 0; border-top: 1px solid var(--ink); }
+
 .try { background: var(--deep); color: var(--deep-ink); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 5vw, 64px); row-gap: 26px; align-items: start; }
 .try .words { grid-column: 1 / -1; max-width: 62ch; }
 .try .words p { margin-top: 10px; color: var(--deep-soft); }
@@ -99,6 +111,7 @@ legend, .fields label { font-size: 15px; font-weight: 600; color: var(--deep-sof
 .found { display: flex; flex-wrap: wrap; gap: 8px; }
 .found legend { float: left; width: 100%; }
 .found label { position: relative; cursor: pointer; }
+.found p { width: 100%; margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--deep-soft); }
 .found input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .found span { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1.5px solid var(--deep-line); border-radius: 6px; font-weight: 600; font-size: 16px; line-height: 1.2; }
 .found input:checked + span { background: var(--deep-ink); border-color: var(--deep-ink); color: #083f45; }
@@ -154,7 +167,7 @@ footer.band { padding-block: 30px; font-size: 15px; background: light-dark(#f9cf
 footer p { border-top: 1px solid light-dark(#dda697, #5b443c); padding-top: 18px; }
 
 @media (max-width: 940px) {
-  .hero, .try, .upgrade { grid-template-columns: minmax(0, 1fr); }
+  .hero, .who, .try, .upgrade { grid-template-columns: minmax(0, 1fr); }
   .causes ol { grid-template-columns: minmax(0, 1fr); }
   .method .columns { columns: 1; }
 }
@@ -172,6 +185,18 @@ footer p { border-top: 1px solid light-dark(#dda697, #5b443c); padding-top: 18px
   tbody td { font-size: 14px; }
   tbody td strong { font-size: 17px; }
   .upgrade .bars p { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  #groups, #groups tbody, #groups caption { display: block; }
+  #groups thead { display: none; }
+  #groups tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 12px; padding-block: 16px; border-top: 1px solid var(--line); }
+  #groups tbody th, #groups tbody td, #groups .island th, #groups .island td { display: block; padding: 0; border: 0; }
+  #groups tbody th { grid-column: 1 / -1; font-size: 18px; font-weight: 700; }
+  #groups tbody td:nth-child(2) { grid-column: 1 / -1; }
+  #groups tbody td:nth-child(2)::before { content: 'Address not placed, so no answer'; display: block; font-size: 13px; }
+  #groups tbody td:nth-child(n + 3) { font-weight: 700; margin-top: 8px; }
+  #groups tbody td:nth-child(n + 3)::before { display: block; font-weight: 400; font-size: 13px; line-height: 1.3; color: var(--soft); min-height: 34px; }
+  #groups tbody td:nth-child(3)::before { content: 'Still none with the fix'; }
+  #groups tbody td:nth-child(4)::before { content: 'Right, of those that came back'; }
+  #groups tbody td:nth-child(5)::before { content: 'Right, of all the others'; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }

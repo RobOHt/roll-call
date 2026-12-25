@@ -51,6 +51,7 @@ async function walk(browser, name, options) {
   ok(`${name}: the fix fills them`, (await gone()) === 0 && /^44 of 39,645/.test(await page.locator('#tally').innerText()))
   await press(page.getByRole('button', { name: "Armilla's copy" }))
   ok(`${name}: and back`, (await gone()) === 18 && /^3,619/.test(await page.locator('#tally').innerText()))
+  ok(`${name}: five rows by group`, (await page.locator('#groups tbody tr').count()) === 5)
   ok(`${name}: nobody got their own address`, (await page.locator('#mixup .used').count()) === 6)
   ok(`${name}: nothing sticks out sideways`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
 
@@ -61,7 +62,7 @@ async function walk(browser, name, options) {
   await says('with a block group the name model answers', new RegExp(`${none}.* \\| ${none}.* \\| Hispanic.* > Hispanic`))
   await press(page.getByRole('button', { name: 'Washington' }))
   await says('Washington is fine with a block group', /^Black.* > Black.* \| Black.* > Black.* \| Black.* > Black/)
-  await found('Nothing, just the ZIP')
+  await found('Neither')
   await says('and lost by predict_race with only a ZIP', /^Black.* > Black.* \| Black.* > Black.* \| No answer > Black/)
 
   // the same steps with the real package
@@ -77,6 +78,11 @@ async function walk(browser, name, options) {
   await page.locator('#zcta').fill('787')
   await page.locator('#status').filter({ hasText: /five digits/ }).waitFor({ timeout: 3000 })
   ok(`${name}: a short ZIP code gets a hint`, true)
+  await page.locator('#zcta').fill('60143')
+  await page.locator('#zcta').press('End')
+  await page.locator('#zcta').press('Backspace')
+  await page.waitForTimeout(2500)
+  ok(`${name}: no stale answer beside an unfinished ZIP code`, (await answers()) === 'still working', await answers())
   await page.locator('#zcta').fill('78702')
   await says('another ZIP code works', /^No answer > Hispanic/)
   await shot('try', page.locator('#try'))
@@ -85,6 +91,7 @@ async function walk(browser, name, options) {
   await says('D’Souza is Asian again', /^No answer > Asian.* \| No answer > Asian.* \| No answer > Asian/)
   if (shots) {
     await shot('polars-2', page.locator('#polars-2'))
+    await shot('who', page.locator('#who'))
     await page.screenshot({ path: join(shots, `${name}-whole-page.png`), fullPage: true })
   }
   ok(`${name}: no errors in the console`, errors.length === 0, errors.join(' / '))
