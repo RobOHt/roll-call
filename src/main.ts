@@ -232,4 +232,6 @@ function draw(name: string, attributes: Record<string, string | number>, text?: 
   last.value = people[0].last
   zcta.value = people[0].zcta
   ask()
+  // a link with ?run starts the package without a press
+  if (new URLSearchParams(location.search).has('run')) run.click()
 }
